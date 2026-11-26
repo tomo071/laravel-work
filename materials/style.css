@@ -1,0 +1,45 @@
+/* タスク管理アプリの見た目（第4回で public/css/style.css にコピーして使う） */
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Hiragino Sans", "Meiryo", sans-serif; color: #1f2937; background: #f3f6fb; }
+a { color: #2f6fdb; }
+
+.header { display: flex; justify-content: space-between; align-items: center; padding: 14px 24px; background: #2f6fdb; }
+.header a, .header span { color: #fff; }
+.logo { font-size: 20px; font-weight: bold; text-decoration: none; }
+.nav { display: flex; align-items: center; gap: 16px; }
+.nav form { margin: 0; }
+.link-button { background: none; border: none; color: #fff; text-decoration: underline; cursor: pointer; font-size: 16px; }
+
+.container { max-width: 880px; margin: 24px auto; padding: 24px 32px; background: #fff; border-radius: 12px; }
+h1 { margin-top: 0; font-size: 26px; }
+
+.btn { display: inline-block; padding: 8px 18px; border: none; border-radius: 6px; background: #2f6fdb; color: #fff; font-size: 16px; text-decoration: none; cursor: pointer; }
+.btn.danger { background: #e8453c; }
+
+.table { width: 100%; border-collapse: collapse; }
+.table th, .table td { padding: 10px 12px; border-bottom: 1px solid #e5e7eb; text-align: left; }
+.table th { background: #f3f6fb; }
+
+.badge { display: inline-block; padding: 2px 10px; border-radius: 999px; background: #fff3e0; color: #b45309; font-size: 14px; }
+.badge.done { background: #e6f6ec; color: #15803d; }
+
+.task-list li { padding: 6px 0; }
+
+.form .field { margin-bottom: 18px; }
+.form label { display: block; margin-bottom: 6px; font-weight: bold; }
+.form input[type="text"], .form input[type="email"], .form input[type="password"], .form input[type="date"], .form textarea {
+    width: 100%; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 16px;
+}
+.required { margin-left: 6px; padding: 1px 6px; border-radius: 4px; background: #e8453c; color: #fff; font-size: 12px; }
+.error { margin: 6px 0 0; color: #e8453c; }
+.flash { padding: 10px 14px; border-radius: 6px; background: #e6f6ec; color: #15803d; }
+
+.detail dt { margin-top: 12px; font-weight: bold; color: #6b7280; }
+.detail dd { margin: 4px 0 0; }
+.memo { white-space: pre-wrap; }
+.actions { display: flex; align-items: center; gap: 16px; margin-top: 24px; }
+.actions form { margin: 0; }
+
+.tabs { display: flex; gap: 8px; margin: 16px 0; }
+.tabs a { padding: 6px 14px; border: 1px solid #cbd5e1; border-radius: 999px; text-decoration: none; }
+.tabs a.active { background: #2f6fdb; border-color: #2f6fdb; color: #fff; }
