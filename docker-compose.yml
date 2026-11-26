@@ -1,5 +1,7 @@
 # Laravel 学習用の開発環境
 # 起動: docker compose up -d --build
+# PHP の練習（Lesson1）: practice フォルダ → http://localhost:8000/practice/
+# Laravel（Laravel アプリケーション作成）: src フォルダ → http://localhost:8000/
 services:
   # Web サーバー（ブラウザからのアクセスを受け付ける）
   web:
@@ -8,6 +10,7 @@ services:
       - "${WEB_PORT:-8000}:80"
     volumes:
       - ./src:/var/www/html
+      - ./practice:/var/www/practice
       - ./nginx/default.conf:/etc/nginx/conf.d/default.conf
     depends_on:
       - app
@@ -17,6 +20,7 @@ services:
     build: ./php
     volumes:
       - ./src:/var/www/html
+      - ./practice:/var/www/practice
     working_dir: /var/www/html
 
   # データベース（MySQL）

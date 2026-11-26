@@ -1,7 +1,8 @@
 # laravel-work
 
-「Laravel アプリケーション作成」カリキュラムで使う開発環境です。
-Docker で、Laravel を動かすためのコンテナ（nginx・PHP 8.4・MySQL 8.0・phpMyAdmin）を起動します。
+学習用カリキュラムで使う開発環境です。
+Docker で、PHP と Laravel を動かすためのコンテナ（nginx・PHP 8.4・MySQL 8.0・phpMyAdmin）を起動します。
+PHP の基礎（Lesson1）も Laravel（Laravel アプリケーション作成）も、この環境ひとつで学習できます。
 
 ## 使い方
 
@@ -9,15 +10,23 @@ Docker で、Laravel を動かすためのコンテナ（nginx・PHP 8.4・MySQL
 git clone https://github.com/tomo071/laravel-work.git
 cd laravel-work
 docker compose up -d --build
-docker compose exec app composer create-project laravel/laravel .
 ```
 
-この後の手順（.env の設定・migrate など）は、カリキュラムの第2回を見てください。
+Git をまだ入れていないときは、このページの「Code」→「Download ZIP」でダウンロードし、展開したフォルダの名前を `laravel-work` に変えて使います（Lesson0-1）。
+
+起動したら http://localhost:8000/practice/ を開き、「環境構築に成功しました！」と表示されることを確認してください。
 
 | URL | 内容 |
 | --- | --- |
-| http://localhost:8000 | 作ったアプリ |
+| http://localhost:8000/practice/ | PHP の練習（Lesson1）。`practice` フォルダの中のファイルが動く |
+| http://localhost:8000 | Laravel で作ったアプリ（Laravel アプリケーション作成の第2回から） |
 | http://localhost:8082 | phpMyAdmin（データベースの中身を見る） |
+
+Laravel のプロジェクトは、Laravel アプリケーション作成の第2回で次のコマンドで作ります。
+
+```bash
+docker compose exec app composer create-project laravel/laravel .
+```
 
 ## フォルダ
 
@@ -27,6 +36,7 @@ docker compose exec app composer create-project laravel/laravel .
 | `php/Dockerfile` | app コンテナ（PHP・Composer）の設計図 |
 | `nginx/default.conf` | web コンテナ（nginx）の設定 |
 | `materials/style.css` | アプリの見た目（第4回で `src/public/css/` にコピーする） |
+| `practice/` | PHP の練習（Lesson1）。`lesson1-1` のようなフォルダを作って、その中にファイルを置く |
 | `src/` | Laravel のプロジェクト（第2回で作る。最初はありません） |
 
 ## 自分のリポジトリに push するとき
